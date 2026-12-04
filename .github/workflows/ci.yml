@@ -17,7 +17,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install Dependencies
-        run: sudo apt-get install -y libasound2-dev
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
   
       - name: setup toolchain
         uses: hecrj/setup-rust-action@v1
@@ -54,7 +54,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install Dependencies
-        run: sudo apt-get install -y libasound2-dev
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
   
       - name: setup toolchain
         uses: hecrj/setup-rust-action@v1
@@ -74,7 +74,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install Dependencies
-        run: sudo apt-get install -y libasound2-dev
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
   
       - name: setup toolchain
         uses: hecrj/setup-rust-action@v1
@@ -94,7 +94,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install Dependencies
-        run: sudo apt-get install -y libasound2-dev
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
   
       - name: setup toolchain
         uses: hecrj/setup-rust-action@v1
