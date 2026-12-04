@@ -41,7 +41,7 @@ with:
 ## Platform Support
 
 - For OS-based systems, use the [`mseq`](https://crates.io/crates/mseq) crate, a reference implementation of `mseq_core` for standard platforms.
-- For embedded development (e.g., STM32F4), see the [`mseq_embedded`](https://github.com/MF-Room/mseq_embedded) repository, which provides an STM32-specific integration of `mseq_core`.
+- For embedded development (e.g., STM32F4), see [`mseq_rt`](https://github.com/MF-Room/mseq_rt), which runs an app built on `mseq_core` on the MSeq board (STM32F413) as well as on the desktop.
 
 ## Crate Features
 
