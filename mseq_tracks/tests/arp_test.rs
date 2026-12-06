@@ -1,3 +1,5 @@
+//! Arpeggio tracks: their notes, on each division.
+
 use mseq_core::{MidiNote, Note, Track};
 use mseq_tracks::arp::{self, ArpDiv};
 

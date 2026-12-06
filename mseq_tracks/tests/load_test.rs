@@ -1,3 +1,5 @@
+//! Each kind of track, loaded from its file in `tests/res`.
+
 #![cfg(feature = "std")]
 
 use mseq_core::{DeteTrack, Instruction, MidiNote, Note, Track};

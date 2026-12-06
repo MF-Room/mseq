@@ -1,3 +1,6 @@
+//! Plays an acid track, then an arpeggio, both loaded from CSV files, on a MIDI port chosen at
+//! start.
+
 use mseq::{Conductor, DeteTrack, Instruction, Track};
 
 struct MyConductor {
