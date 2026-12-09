@@ -121,6 +121,15 @@ Implementing [`Track`] yourself is just as easy, from simple step sequencers to 
 
 You can find ready-to-run examples in the [examples](https://github.com/MF-Room/mseq/tree/main/examples) directory. They demonstrate various usage patterns, from simple standalone sequencers to multi-track setups.
 
+## On the MSeq board
+
+To run the same sequencer on hardware, use [mseq_rt](https://github.com/MF-Room/mseq_rt): an app
+written once against `mseq_core` runs on the desktop and on the
+[MSeq board](https://github.com/MF-Room/mseq_pcb), an STM32F413 with two MIDI inputs, a MIDI output,
+an OLED screen and a NOR flash. Start from
+[mseq_rt_template](https://github.com/MF-Room/mseq_rt_template), which also writes the app to the
+board through its USB-C port.
+
 ## License
 
 Licensed under the GNU Lesser General Public License, version 2.1 only (`LGPL-2.1-only`). See

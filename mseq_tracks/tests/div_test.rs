@@ -1,3 +1,5 @@
+//! Clock divider tracks: their triggers, for one pattern or several.
+
 use mseq_core::{MidiNote, Note, Track};
 use mseq_tracks::div::{self, ClockDiv};
 

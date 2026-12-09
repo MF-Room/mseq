@@ -1,3 +1,6 @@
+//! Several MIDI inputs in slave mode: only the slave input's clocks drive the steps, while the
+//! other inputs' clocks are dropped and their channel messages still reach the conductor.
+
 mod common;
 
 use common::*;

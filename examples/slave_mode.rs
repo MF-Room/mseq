@@ -1,3 +1,5 @@
+//! Follows an external MIDI clock, in slave mode, and prints its transport and BPM.
+
 use mseq::{Conductor, Instruction, MidiInParam, MidiNote};
 
 struct MyConductor {}
