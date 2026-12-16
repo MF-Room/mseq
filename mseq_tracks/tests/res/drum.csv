@@ -1,0 +1,10 @@
+# Sixteenths: the kick loops every 4 steps, the closed hat every 3, the open hat every 8.
+kick, closed, open
+ 100,     80,    0
+   0,      0,    0
+   0,     45,  110
+   0,       ,    0
+    ,       ,    0
+    ,       ,    0
+    ,       ,   90
+    ,       ,    0

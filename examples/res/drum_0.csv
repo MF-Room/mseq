@@ -1,0 +1,19 @@
+# Sixteenths, one column per drum, one velocity per step: 0 is a rest, a blank ends the loop.
+# The kick and the snare loop over a bar, the closed hat every 3 steps, the open hat every 8.
+kick, snare, closed, open
+ 110,     0,     90,    0
+   0,     0,     40,    0
+   0,     0,     60,    0
+   0,     0,       ,    0
+   0,   100,       ,    0
+   0,     0,       ,    0
+  80,     0,       ,   80
+   0,     0,       ,    0
+ 110,     0,       ,
+   0,     0,       ,
+  70,     0,       ,
+   0,     0,       ,
+   0,   100,       ,
+   0,     0,       ,
+   0,     0,       ,
+   0,    40,       ,

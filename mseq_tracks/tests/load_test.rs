@@ -3,8 +3,7 @@
 #![cfg(feature = "std")]
 
 use mseq_core::{DeteTrack, Instruction, MidiNote, Note, Track};
-use mseq_tracks::arp::ArpDiv;
-use mseq_tracks::{acid, arp, div, midi};
+use mseq_tracks::{Rate, acid, arp, div, drum, midi};
 
 /// Plays 4 bars of `track` and checks that it keeps its name and plays notes, all on `channel`.
 fn check_track(mut track: DeteTrack, name: &str, channel: u8) {
@@ -29,7 +28,7 @@ fn load_acid_from_file() {
 
 #[test]
 fn load_arp_from_file() {
-    let track = arp::load_from_file("tests/res/arp.csv", ArpDiv::T8, Note::A, 6, "arp").unwrap();
+    let track = arp::load_from_file("tests/res/arp.csv", Rate::Eighth, Note::A, 6, "arp").unwrap();
     check_track(track, "arp", 6);
 }
 
@@ -44,4 +43,14 @@ fn load_div_from_file() {
 fn load_midi_from_file() {
     let track = midi::load_from_file("tests/res/midi.mid", Note::A, 4, "midi").unwrap();
     check_track(track, "midi", 4);
+}
+
+#[test]
+fn load_drum_from_file() {
+    let kit = [("kick", 36), ("closed", 42), ("open", 46)];
+    let tracks = drum::load_from_file("tests/res/drum.csv", &kit, Rate::Sixteenth, 10).unwrap();
+    assert_eq!(tracks.len(), 3);
+    for (track, name) in tracks.into_iter().zip(["kick", "closed", "open"]) {
+        check_track(track, name, 10);
+    }
 }

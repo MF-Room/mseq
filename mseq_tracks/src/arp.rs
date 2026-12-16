@@ -1,44 +1,28 @@
 use alloc::vec::Vec;
-use serde::Deserialize;
 #[cfg(feature = "std")]
 use std::io::Read;
 
 use mseq_core::{DeteTrack, MidiNote, Note};
 
-/// Time division of the arpeggiator
-#[derive(Default, Clone, Copy, Debug, Deserialize)]
-pub enum ArpDiv {
-    #[default]
-    /// Play every quarter note.
-    T4,
-    /// Play every eighth note.
-    T8,
-    /// Play every sixteenth note.
-    T16,
-}
+use crate::Rate;
 
-/// Create a new arpeggiator track following the notes in `pattern` with the `div` time
-/// division. The `root` note is used for transposition. The track  will be played on the MIDI
-/// channel with `channel_id`.
+/// Create a new arpeggiator track following the notes in `pattern`, one note every `rate`, each
+/// held for half of it. The `root` note is used for transposition. The track will be played on
+/// the MIDI channel with `channel_id`.
 pub fn new(
     pattern: Vec<MidiNote>,
-    div: ArpDiv,
+    rate: Rate,
     root: Note,
     channel_id: u8,
     name: &str,
 ) -> DeteTrack {
-    let factor = match div {
-        ArpDiv::T4 => 24,
-        ArpDiv::T8 => 12,
-        ArpDiv::T16 => 6,
-    };
-
+    let ticks = rate.ticks();
     let notes = pattern
         .iter()
         .enumerate()
-        .map(|(s, t)| (*t, factor * s as u32, factor / 2))
+        .map(|(s, t)| (*t, ticks * s as u32, ticks / 2))
         .collect();
-    let len = pattern.len() as u32 * factor;
+    let len = pattern.len() as u32 * ticks;
     DeteTrack::new(len, notes, root, channel_id, name)
 }
 
@@ -47,7 +31,7 @@ use std::path::Path;
 
 #[cfg(feature = "std")]
 use crate::TrackError;
-/// Load an arpeggiator track from a csv file (`filename`) and a time division (`div`). Refer to
+/// Load an arpeggiator track from a csv file (`filename`), one note every `rate`. Refer to
 /// this [`example`] for an example file. The `root` note is used for transposition. The track
 /// will be played on the MIDI channel with `channel_id`.
 ///
@@ -55,19 +39,19 @@ use crate::TrackError;
 #[cfg(feature = "std")]
 pub fn load_from_file<P: AsRef<Path>>(
     filename: P,
-    div: ArpDiv,
+    rate: Rate,
     root: Note,
     channel_id: u8,
     name: &str,
 ) -> Result<DeteTrack, TrackError> {
     let mut rdr = csv::Reader::from_path(filename)?;
-    load_from_reader(&mut rdr, div, root, channel_id, name)
+    load_from_reader(&mut rdr, rate, root, channel_id, name)
 }
 
 #[cfg(feature = "std")]
 pub(crate) fn load_from_reader<R: Read>(
     rdr: &mut csv::Reader<R>,
-    div: ArpDiv,
+    rate: Rate,
     root: Note,
     channel_id: u8,
     name: &str,
@@ -75,5 +59,5 @@ pub(crate) fn load_from_reader<R: Read>(
     let pattern = rdr
         .deserialize::<MidiNote>()
         .collect::<Result<Vec<_>, _>>()?;
-    Ok(new(pattern, div, root, channel_id, name))
+    Ok(new(pattern, rate, root, channel_id, name))
 }

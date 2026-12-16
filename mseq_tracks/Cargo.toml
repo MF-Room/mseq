@@ -6,7 +6,7 @@ license = "LGPL-2.1-only"
 readme = "README.md"
 repository = "https://github.com/MF-Room/mseq/tree/main/mseq_tracks"
 authors = ["Julien Eudine <julien@eudine.fr>", "Marius Debussche <marius.debussche@gmail.com>"]
-description = "Track builders and loaders (acid, arp, clock divider, MIDI files) for the mseq sequencer."
+description = "Track builders and loaders (acid, arp, clock divider, drum grid, MIDI files) for the mseq sequencer."
 keywords = ["midi", "music", "sequencer"]
 categories = ["multimedia"]
 
