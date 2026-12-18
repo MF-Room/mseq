@@ -12,9 +12,10 @@ use crate::Rate;
 /// Create the track of one drum from its `hits`, one per step of length `rate`: 0 is a rest, 1 to
 /// 127 a hit at that velocity (a higher value plays at 127). Each hit lasts half a step, and the
 /// track loops after its last step. `note` is the MIDI note number of the drum, from 0 to 127 (36
-/// is the kick of a General MIDI kit). The track will be played on the MIDI channel with
-/// `channel_id`.
+/// is the kick of a General MIDI kit; a higher value plays 127). The track will be played on the
+/// MIDI channel with `channel_id`.
 pub fn new(hits: &[u8], note: u8, rate: Rate, channel_id: u8, name: &str) -> DeteTrack {
+    let note = note.min(127);
     let ticks = rate.ticks();
     let notes = hits
         .iter()

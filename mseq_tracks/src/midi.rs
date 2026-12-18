@@ -31,13 +31,15 @@ pub fn load_from_file<P: AsRef<Path>>(
     let mut notes: Vec<(MidiNote, u32, u32)> = vec![];
     let mut step = 0;
 
-    // The file's ticks in a beat, from its header, into mseq's TICKS_PER_BEAT.
-    let step_size = u16::from(if let midly::Timing::Metrical(s) = smf.header.timing {
-        s
-    } else {
+    // The file's ticks in a beat, from its header, into mseq's TICKS_PER_BEAT: a file with fewer
+    // has no whole tick for each of mseq's.
+    let step_size = match smf.header.timing {
+        midly::Timing::Metrical(s) => u32::from(u16::from(s)) / TICKS_PER_BEAT,
+        _ => 0,
+    };
+    if step_size == 0 {
         return Err(TrackError::BadTiming);
-    }) as u32
-        / TICKS_PER_BEAT;
+    }
 
     debug!("{:?}", smf.header.timing);
     let track = smf.tracks.first().ok_or(TrackError::BadFormat)?;

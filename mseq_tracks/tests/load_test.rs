@@ -46,6 +46,18 @@ fn load_midi_from_file() {
 }
 
 #[test]
+fn midi_file_under_24_ticks_a_beat() {
+    // A single track file of 12 ticks a beat, with only its end: fewer than mseq's 24.
+    let mut file = b"MThd\0\0\0\x06\0\0\0\x01\0\x0c".to_vec();
+    file.extend(b"MTrk\0\0\0\x04\0\xff\x2f\0");
+    let path = std::env::temp_dir().join(format!("mseq_tracks_12ppq_{}.mid", std::process::id()));
+    std::fs::write(&path, file).unwrap();
+    let result = midi::load_from_file(&path, Note::A, 4, "midi");
+    std::fs::remove_file(&path).unwrap();
+    assert!(matches!(result, Err(mseq_tracks::TrackError::BadTiming)));
+}
+
+#[test]
 fn load_drum_from_file() {
     let kit = [("kick", 36), ("closed", 42), ("open", 46)];
     let tracks = drum::load_from_file("tests/res/drum.csv", &kit, Rate::Sixteenth, 10).unwrap();

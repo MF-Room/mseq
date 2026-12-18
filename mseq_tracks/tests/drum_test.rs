@@ -48,6 +48,12 @@ fn drum_track_triplets() {
 }
 
 #[test]
+fn drum_note_above_127_plays_127() {
+    let track = drum::new(&[100], 200, Rate::Sixteenth, 10, "high");
+    assert_eq!(track.get_notes_start_at_step(0)[0].0.midi_value(), 127);
+}
+
+#[test]
 fn drum_track_empty() {
     let track = drum::new(&[], 36, Rate::Sixteenth, 10, "nothing");
     assert!(track.get_notes_start_at_step(0).is_empty());

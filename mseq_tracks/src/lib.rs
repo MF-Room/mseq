@@ -68,7 +68,8 @@ pub enum TrackError {
     #[cfg(feature = "std")]
     #[error("Midi file doesn't contain exactly one track")]
     BadFormat,
-    /// Error raised when the MIDI file contains an unsuported timing specification.
+    /// Error raised when the MIDI file's timing isn't supported: timecode, or fewer than
+    /// [`TICKS_PER_BEAT`](mseq_core::TICKS_PER_BEAT) ticks a beat.
     #[cfg(feature = "std")]
     #[error("Unsupported timing specification")]
     BadTiming,

@@ -1,5 +1,5 @@
 use mseq_core::TICKS_PER_BEAT;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// The length of one step of a pattern: one note of an arpeggio, one cell of a drum grid.
 ///
@@ -9,7 +9,7 @@ use serde::Deserialize;
 /// machine: `1/4`, `1/8`, `1/8T`, `1/16` or `1/16T`.
 ///
 /// [`Context::get_step`]: mseq_core::Context::get_step
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Rate {
     /// A quarter note, 24 ticks.
     #[serde(rename = "1/4")]

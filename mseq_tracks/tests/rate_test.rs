@@ -36,3 +36,21 @@ fn rate_names() {
         ]
     );
 }
+
+#[cfg(feature = "std")]
+#[test]
+fn rate_written_as_read() {
+    #[derive(serde::Serialize)]
+    struct Row {
+        rate: Rate,
+    }
+
+    let mut writer = csv::Writer::from_writer(vec![]);
+    writer
+        .serialize(Row {
+            rate: Rate::EighthTriplet,
+        })
+        .unwrap();
+    let file = String::from_utf8(writer.into_inner().unwrap()).unwrap();
+    assert_eq!(file, "rate\n1/8T\n");
+}
