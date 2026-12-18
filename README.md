@@ -127,7 +127,7 @@ To run the same sequencer on hardware, use [mseq_rt](https://github.com/MF-Room/
 written once against `mseq_core` runs on the desktop and on the
 [MSeq board](https://github.com/MF-Room/mseq_pcb), an STM32F413 with two MIDI inputs, a MIDI output,
 an OLED screen and a NOR flash. Start from
-[mseq_rt_template](https://github.com/MF-Room/mseq_rt_template), which also writes the app to the
+[mseq_app_template](https://github.com/MF-Room/mseq_app_template), which also writes the app to the
 board through its USB-C port.
 
 ## License
