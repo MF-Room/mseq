@@ -1,3 +1,6 @@
+//! The basics: a conductor plays notes, which stop when it quits, the BPM can be unknown, and a
+//! deterministic track transposes and plays zero-length notes.
+
 use std::assert;
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -201,7 +204,7 @@ fn dete_track_zero_len() {
     assert!(track.get_notes_start_at_step(3).is_empty());
 }
 
-pub fn test_conductor<T: MidiOut>(
+fn test_conductor<T: MidiOut>(
     mut conductor: impl Conductor,
     mut midi_controller: MidiController<T>,
 ) {

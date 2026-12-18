@@ -1,10 +1,10 @@
-# mseq_tracks
+# MSeq Tracks
 
 [![doc](https://docs.rs/mseq_tracks/badge.svg)](https://docs.rs/mseq_tracks) [![crates.io](https://img.shields.io/crates/v/mseq_tracks.svg)](https://crates.io/crates/mseq_tracks)
 
 Track builders and loaders for the [`mseq`](https://crates.io/crates/mseq) sequencer. This crate
-turns high level musical descriptions (acid patterns, arpeggios, clock dividers, MIDI files) into
-the `DeteTrack` type that the sequencer plays.
+turns high level musical descriptions (acid patterns, arpeggios, clock dividers, drum grids, MIDI
+files) into the `DeteTrack` type that the sequencer plays.
 
 You do not normally depend on it directly: `mseq` re-exports every module below, so
 `mseq::acid::load_from_file(..)` works out of the box.
@@ -14,11 +14,15 @@ You do not normally depend on it directly: `mseq` re-exports every module below,
 | Module | Produces | Built from |
 |---|---|---|
 | `acid` | TB-303 style patterns, with rests and ties | `acid::new` or a CSV file |
-| `arp` | Arpeggios at a quarter, eighth or sixteenth division | `arp::new` or a CSV file |
+| `arp` | Arpeggios at any `Rate`, triplets included | `arp::new` or a CSV file |
 | `div` | Clock divider patterns triggering a single note | `div::new` or a CSV file |
+| `drum` | One track per drum, a velocity per step, each drum looping at its own length | `drum::new` or a CSV grid |
 | `midi` | A single track MIDI file | `midi::load_from_file` |
 
 Every entry returns a `DeteTrack`, ready to be played from `Conductor::update`.
+
+`Rate` is the length of a step for `arp` and `drum`: `Quarter`, `Eighth`, `EighthTriplet`,
+`Sixteenth` or `SixteenthTriplet` (`1/4`, `1/8`, `1/8T`, `1/16`, `1/16T` in a file).
 
 ## Example
 
@@ -37,7 +41,7 @@ Sample CSV files live in [examples/res](https://github.com/MF-Room/mseq/tree/mai
 
 - `std` (default): file loading and the `TrackError` type. Without it the crate is `no_std`,
   the `midi` module disappears, and only the in-memory builders `acid::new`,
-  `arp::new` and `div::new` remain.
+  `arp::new`, `div::new` and `drum::new` remain.
 
 ## License
 

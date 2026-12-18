@@ -1,3 +1,6 @@
+//! Plays an acid track, then an arpeggio, both loaded from CSV files, on a MIDI port chosen at
+//! start.
+
 use mseq::{Conductor, DeteTrack, Instruction, Track};
 
 struct MyConductor {
@@ -38,7 +41,7 @@ fn main() {
             .unwrap();
     let arp = mseq_tracks::arp::load_from_file(
         "examples/res/arp_0.csv",
-        mseq_tracks::arp::ArpDiv::T8,
+        mseq_tracks::Rate::Eighth,
         mseq::Note::A,
         1,
         "my_arp",

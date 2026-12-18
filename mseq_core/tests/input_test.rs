@@ -1,3 +1,6 @@
+//! MIDI inputs: each input's messages reach the conductor, and while paused only its MIDI messages
+//! are forwarded, not its other instructions.
+
 mod common;
 
 use std::{cell::RefCell, rc::Rc, time::Instant};

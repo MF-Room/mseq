@@ -1,3 +1,5 @@
+//! Plays a track loaded from a MIDI file, on a MIDI port chosen at start.
+
 use mseq::{Conductor, DeteTrack, Instruction, Track};
 
 struct MyConductor {

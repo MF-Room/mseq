@@ -1,3 +1,5 @@
+//! A track of your own, here random notes, by implementing [`Track`](mseq::Track).
+
 use mseq::{Conductor, Instruction, MidiNote, Track};
 use rand::prelude::*;
 

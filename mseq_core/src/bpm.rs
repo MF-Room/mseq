@@ -1,3 +1,5 @@
+use crate::TICKS_PER_BEAT;
+
 pub(crate) struct Bpm {
     period_us: u64,
     bpm: Option<u8>,
@@ -23,7 +25,7 @@ impl Bpm {
 
     fn compute_period_us(bpm: u8) -> u64 {
         // Guard against a 0 bpm, which would divide by zero.
-        60 * 1000000 / 24 / bpm.max(1) as u64
+        60 * 1000000 / u64::from(TICKS_PER_BEAT) / bpm.max(1) as u64
     }
 
     pub(crate) fn get_period_us(&self) -> u64 {

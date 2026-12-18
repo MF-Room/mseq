@@ -1,3 +1,5 @@
+//! Acid tracks: notes, rests and ties.
+
 use mseq_core::{MidiNote, Note, Track};
 use mseq_tracks::acid::{AcidTrig, Timing, new};
 

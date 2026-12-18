@@ -1,3 +1,5 @@
+//! With `get-size`: the heap size of notes and tracks.
+
 #![cfg(feature = "get-size")]
 
 use get_size2::GetSize;

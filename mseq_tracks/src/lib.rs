@@ -1,8 +1,9 @@
-//! # mseq_tracks
+//! # MSeq Tracks
 //!
 //! Track builders and loaders for the [`mseq`](https://crates.io/crates/mseq) sequencer.
-//! This crate turns high level musical descriptions (acid patterns, arpeggios, dividers,
-//! MIDI files) into the [`DeteTrack`] type that the sequencer plays.
+//! This crate turns high level musical descriptions (acid patterns, arpeggios, dividers, drum
+//! grids, MIDI files) into the [`DeteTrack`] type that the sequencer plays. [`Rate`] sets the
+//! length of a step, for the arpeggios and the drum grids.
 //!
 //! You do not normally depend on it directly: `mseq` re-exports every module below, so
 //! `mseq::acid::load_from_file(..)` works out of the box.
@@ -23,6 +24,12 @@ pub mod arp;
 /// The `div` module provides tools for generating and loading clock divider-style
 /// tracks into MSeq.
 pub mod div;
+/// The `drum` module provides tools for generating and loading drum grids into MSeq: one track
+/// per drum, one velocity per step.
+pub mod drum;
+mod rate;
+
+pub use rate::Rate;
 
 #[cfg(feature = "std")]
 /// The `midi` module provides tools for generating and loading MIDI
@@ -61,8 +68,42 @@ pub enum TrackError {
     #[cfg(feature = "std")]
     #[error("Midi file doesn't contain exactly one track")]
     BadFormat,
-    /// Error raised when the MIDI file contains an unsuported timing specification.
+    /// Error raised when the MIDI file's timing isn't supported: timecode, or fewer than
+    /// [`TICKS_PER_BEAT`](mseq_core::TICKS_PER_BEAT) ticks a beat.
     #[cfg(feature = "std")]
     #[error("Unsupported timing specification")]
     BadTiming,
+    /// Error raised when a drum grid's column names a drum that the kit doesn't have.
+    #[cfg(feature = "std")]
+    #[error("Drum {0} is not in the kit")]
+    UnknownDrum(String),
+    /// Error raised when a drum grid has two columns for the same drum.
+    #[cfg(feature = "std")]
+    #[error("Drum {0} has two columns")]
+    DuplicateDrum(String),
+    /// Error raised when a drum grid's column has no step: no row, or a blank first cell.
+    #[cfg(feature = "std")]
+    #[error("Drum {0} has no step")]
+    EmptyDrum(String),
+    /// Error raised when a drum grid's cell is neither blank nor a velocity from 0 to 127.
+    #[cfg(feature = "std")]
+    #[error("Drum {drum}, step {step}: {cell} is not a velocity (0 to 127)")]
+    BadVelocity {
+        /// The drum of the column.
+        drum: String,
+        /// The step of the cell: its row, after the drum names, counted from 1.
+        step: u32,
+        /// The cell's text.
+        cell: String,
+    },
+    /// Error raised when a drum grid's cell follows a blank one in its column: the blank cell
+    /// ended the drum's loop.
+    #[cfg(feature = "std")]
+    #[error("Drum {drum}, step {step}: a cell after the end of the loop (a blank cell above)")]
+    CellAfterEnd {
+        /// The drum of the column.
+        drum: String,
+        /// The step of the cell: its row, after the drum names, counted from 1.
+        step: u32,
+    },
 }

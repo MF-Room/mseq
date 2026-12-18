@@ -12,7 +12,7 @@
 Add the crate with `cargo add mseq`, then implement a [`Conductor`] and hand it to [`run`]:
 
 ```rust
-use mseq::{run, Conductor, Context, Instruction, MidiNote, Note};
+use mseq::{run, Conductor, Context, Instruction, MidiNote, Note, TICKS_PER_BEAT};
 
 struct MyConductor;
 
@@ -25,11 +25,11 @@ impl Conductor for MyConductor {
     }
 
     fn update(&mut self, ctx: &mut Context) -> Vec<Instruction> {
-        // update() runs on every MIDI clock pulse, so there are 24 steps per quarter note.
-        if ctx.get_step() % 24 == 0 {
+        // update() runs on every MIDI clock pulse: TICKS_PER_BEAT, 24, times a beat.
+        if ctx.get_step() % TICKS_PER_BEAT == 0 {
             return vec![Instruction::PlayNote {
                 midi_note: MidiNote::new(Note::C, 4, 100),
-                len: 12,
+                len: TICKS_PER_BEAT / 2,
                 channel_id: 1,
             }];
         }
@@ -120,6 +120,15 @@ Implementing [`Track`] yourself is just as easy, from simple step sequencers to 
 ## Examples
 
 You can find ready-to-run examples in the [examples](https://github.com/MF-Room/mseq/tree/main/examples) directory. They demonstrate various usage patterns, from simple standalone sequencers to multi-track setups.
+
+## On the MSeq board
+
+To run the same sequencer on hardware, use [mseq_rt](https://github.com/MF-Room/mseq_rt): an app
+written once against `mseq_core` runs on the desktop and on the
+[MSeq board](https://github.com/MF-Room/mseq_pcb), an STM32F413 with two MIDI inputs, a MIDI output,
+an OLED screen and a NOR flash. Start from
+[mseq_app_template](https://github.com/MF-Room/mseq_app_template), which also writes the app to the
+board through its USB-C port.
 
 ## License
 

@@ -34,15 +34,15 @@ jobs:
         run: cargo fmt --all --check
 
       - name: clippy
-        run: cargo clippy --workspace --all-features --tests -- -D warnings
+        run: cargo clippy --workspace --all-features --tests --examples -- -D warnings -D missing_docs
 
       - name: clippy no_std
-        run: cargo clippy --workspace --no-default-features -- -D warnings
+        run: cargo clippy --workspace --no-default-features -- -D warnings -D missing_docs
 
       - name: clippy mseq_core get-size, embedded target
         run: |
           rustup target add thumbv7em-none-eabihf
-          cargo clippy -p mseq_core --features get-size --target thumbv7em-none-eabihf -- -D warnings
+          cargo clippy -p mseq_core --features get-size --target thumbv7em-none-eabihf -- -D warnings -D missing_docs
 
   test_core:
     name: Test mseq_core

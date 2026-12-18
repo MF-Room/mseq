@@ -1,3 +1,5 @@
+//! Plays a clock divider track, loaded from a CSV file, on a MIDI port chosen at start.
+
 use mseq::{Conductor, DeteTrack, Instruction, MidiNote, Note, Track};
 
 struct MyConductor {
