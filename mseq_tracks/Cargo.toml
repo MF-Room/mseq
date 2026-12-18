@@ -1,6 +1,6 @@
 [package]
 name = "mseq_tracks"
-version = "3.0.0"
+version = "4.0.0"
 edition = "2024"
 license = "LGPL-2.1-only"
 readme = "README.md"
@@ -11,7 +11,7 @@ keywords = ["midi", "music", "sequencer"]
 categories = ["multimedia"]
 
 [dependencies]
-mseq_core = { version = "2.0.0", path = "../mseq_core" }
+mseq_core = { version = "2.3.0", path = "../mseq_core" }
 serde = { version = "1.0.229", default-features = false, features = ["derive", "alloc"] }
 
 # Only used by the file loading code, which the `std` feature gates.
