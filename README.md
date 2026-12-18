@@ -12,7 +12,7 @@
 Add the crate with `cargo add mseq`, then implement a [`Conductor`] and hand it to [`run`]:
 
 ```rust
-use mseq::{run, Conductor, Context, Instruction, MidiNote, Note};
+use mseq::{run, Conductor, Context, Instruction, MidiNote, Note, TICKS_PER_BEAT};
 
 struct MyConductor;
 
@@ -25,11 +25,11 @@ impl Conductor for MyConductor {
     }
 
     fn update(&mut self, ctx: &mut Context) -> Vec<Instruction> {
-        // update() runs on every MIDI clock pulse, so there are 24 steps per quarter note.
-        if ctx.get_step() % 24 == 0 {
+        // update() runs on every MIDI clock pulse: TICKS_PER_BEAT, 24, times a beat.
+        if ctx.get_step() % TICKS_PER_BEAT == 0 {
             return vec![Instruction::PlayNote {
                 midi_note: MidiNote::new(Note::C, 4, 100),
-                len: 12,
+                len: TICKS_PER_BEAT / 2,
                 channel_id: 1,
             }];
         }

@@ -33,7 +33,8 @@ pub enum Instruction {
     PlayNote {
         /// The MIDI note to play.
         midi_note: MidiNote,
-        /// Duration of the note in MIDI clock ticks (1 tick = 1/24 of a quarter note at the current BPM).
+        /// Duration of the note in MIDI clock ticks, [`TICKS_PER_BEAT`](crate::TICKS_PER_BEAT) a
+        /// quarter note.
         len: u32,
         /// The MIDI channel to send the message on (1–16).
         channel_id: u8,

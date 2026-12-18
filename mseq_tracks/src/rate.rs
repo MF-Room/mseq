@@ -1,8 +1,10 @@
+use mseq_core::TICKS_PER_BEAT;
 use serde::Deserialize;
 
 /// The length of one step of a pattern: one note of an arpeggio, one cell of a drum grid.
 ///
-/// mseq's clock runs at 24 ticks a quarter note (the steps of [`Context::get_step`]);
+/// mseq's clock runs at [`TICKS_PER_BEAT`], 24 ticks a quarter note (the steps of
+/// [`Context::get_step`]);
 /// [`Rate::ticks`] gives each rate in those ticks. In a file, a rate is written as on a drum
 /// machine: `1/4`, `1/8`, `1/8T`, `1/16` or `1/16T`.
 ///
@@ -31,11 +33,11 @@ impl Rate {
     /// The length of the step in clock ticks, 24 a quarter note.
     pub const fn ticks(self) -> u32 {
         match self {
-            Rate::Quarter => 24,
-            Rate::Eighth => 12,
-            Rate::EighthTriplet => 8,
-            Rate::Sixteenth => 6,
-            Rate::SixteenthTriplet => 4,
+            Rate::Quarter => TICKS_PER_BEAT,
+            Rate::Eighth => TICKS_PER_BEAT / 2,
+            Rate::EighthTriplet => TICKS_PER_BEAT / 3,
+            Rate::Sixteenth => TICKS_PER_BEAT / 4,
+            Rate::SixteenthTriplet => TICKS_PER_BEAT / 6,
         }
     }
 }

@@ -1,6 +1,6 @@
 //! Follows an external MIDI clock, in slave mode, and prints its transport and BPM.
 
-use mseq::{Conductor, Instruction, MidiInParam, MidiNote};
+use mseq::{Conductor, Instruction, MidiInParam, MidiNote, TICKS_PER_BEAT};
 
 struct MyConductor {}
 
@@ -19,7 +19,7 @@ impl Conductor for MyConductor {
         }
 
         let mut ins = vec![];
-        if step.is_multiple_of(24) {
+        if step.is_multiple_of(TICKS_PER_BEAT) {
             // The BPM is unknown until the first beat of external clock has been measured
             match context.get_bpm() {
                 Some(bpm) => println!("BPM: {bpm}"),
@@ -35,7 +35,7 @@ impl Conductor for MyConductor {
 
             ins.push(Instruction::PlayNote {
                 midi_note: note,
-                len: 6,
+                len: TICKS_PER_BEAT / 4,
                 channel_id: 1,
             });
         }

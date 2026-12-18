@@ -9,6 +9,18 @@ use alloc::{vec, vec::Vec};
 
 const DEFAULT_BPM: u8 = 120;
 
+/// The clock's ticks in a quarter note, a beat: 24, as in MIDI, whose clock sends 24 pulses a
+/// beat. [`Context::get_step`] counts these ticks, and notes and tracks give their lengths in
+/// them:
+///
+/// | Length | Ticks |
+/// |---|---|
+/// | a 4/4 bar | `4 * TICKS_PER_BEAT`, 96 |
+/// | a beat | `TICKS_PER_BEAT`, 24 |
+/// | an eighth note | `TICKS_PER_BEAT / 2`, 12 |
+/// | a sixteenth note | `TICKS_PER_BEAT / 4`, 6 |
+pub const TICKS_PER_BEAT: u32 = 24;
+
 /// An object of type [`Context`] is passed to the user’s [`Conductor`] at each clock tick
 /// via the [`Conductor::update`] method. It provides a high-level interface to send
 /// system MIDI messages and modify system parameters.
@@ -56,9 +68,9 @@ impl Context {
     /// [`set_bpm`](Self::set_bpm), 120 by default.
     ///
     /// In slave mode, the BPM is measured from the external MIDI clock, once per beat
-    /// (24 clocks). It is `None` until the first beat has been measured, and again once the
-    /// external clock stops (the desktop `mseq` crate treats 500 ms without a clock pulse
-    /// as a stop).
+    /// ([`TICKS_PER_BEAT`] clocks). It is `None` until the first beat has been measured, and
+    /// again once the external clock stops (the desktop `mseq` crate treats 500 ms without a
+    /// clock pulse as a stop).
     /// [`Conductor::update`] is only called on a clock pulse, so the runtime calls
     /// [`Conductor::context_changed`] when it clears the BPM: while the clock is stopped,
     /// `update` does not run to see it.
@@ -116,11 +128,8 @@ impl Context {
     }
 
     /// Retrieves the current MIDI step: in [`Conductor::update`], the step that the next clock
-    /// plays. There is one step per MIDI clock:
-    /// - 96 steps make a 4/4 bar
-    /// - 24 steps make a quarter note (a beat)
-    /// - 12 steps make an eighth note
-    /// - 6 steps make a sixteenth note
+    /// plays. There is one step per MIDI clock, [`TICKS_PER_BEAT`] a beat: see it for the steps
+    /// in a bar, an eighth note or a sixteenth note.
     pub fn get_step(&self) -> u32 {
         self.step
     }

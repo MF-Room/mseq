@@ -1,7 +1,7 @@
 //! Plays a drum grid loaded from a CSV file, on the General MIDI drum channel of a MIDI port
 //! chosen at start.
 
-use mseq::{Conductor, DeteTrack, Instruction, Rate, Track};
+use mseq::{Conductor, DeteTrack, Instruction, Rate, TICKS_PER_BEAT, Track};
 
 struct MyConductor {
     drums: Vec<DeteTrack>,
@@ -18,7 +18,7 @@ impl Conductor for MyConductor {
     fn update(&mut self, context: &mut mseq::Context) -> Vec<Instruction> {
         let step = context.get_step();
         // Quit after 8 bars
-        if step == 8 * 96 {
+        if step == 8 * 4 * TICKS_PER_BEAT {
             context.quit();
             return vec![];
         }

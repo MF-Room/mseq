@@ -25,7 +25,7 @@
 //! The entry point of the crate is the [`run`] function:
 //!
 //! ```no_run
-//! use mseq::{run, Conductor, Context, Instruction, MidiNote, Note};
+//! use mseq::{run, Conductor, Context, Instruction, MidiNote, Note, TICKS_PER_BEAT};
 //!
 //! struct MyConductor;
 //!
@@ -38,11 +38,11 @@
 //!     }
 //!
 //!     fn update(&mut self, ctx: &mut Context) -> Vec<Instruction> {
-//!         // update() runs on every MIDI clock pulse, so there are 24 steps per quarter note.
-//!         if ctx.get_step() % 24 == 0 {
+//!         // update() runs on every MIDI clock pulse: TICKS_PER_BEAT, 24, times a beat.
+//!         if ctx.get_step() % TICKS_PER_BEAT == 0 {
 //!             return vec![Instruction::PlayNote {
 //!                 midi_note: MidiNote::new(Note::C, 4, 100),
-//!                 len: 12,
+//!                 len: TICKS_PER_BEAT / 2,
 //!                 channel_id: 1,
 //!             }];
 //!         }
@@ -309,9 +309,6 @@ fn run_slave(
 /// far longer than any clock jitter.
 const CLOCK_TIMEOUT: Duration = Duration::from_millis(500);
 
-/// Number of MIDI clocks in a beat (quarter note): the interval the BPM is measured over.
-const CLOCKS_PER_BEAT: u32 = 24;
-
 /// Measures the BPM of an external MIDI clock, from the time one beat takes.
 #[derive(Default)]
 struct BpmMeter {
@@ -332,7 +329,7 @@ impl BpmMeter {
             return None;
         };
         self.clocks += 1;
-        if self.clocks < CLOCKS_PER_BEAT {
+        if self.clocks < TICKS_PER_BEAT {
             return None;
         }
         self.start = Some(now);
@@ -377,11 +374,11 @@ mod tests {
     /// Sends one beat (24 clocks after the first) at `bpm` to `meter`, starting at `start`.
     /// Returns what each clock returned and the time of the last clock.
     fn beat(meter: &mut BpmMeter, start: Instant, bpm: u64) -> (Vec<Option<u8>>, Instant) {
-        let period = Duration::from_micros(60_000_000 / 24 / bpm);
-        let readings = (1..=CLOCKS_PER_BEAT)
+        let period = Duration::from_micros(60_000_000 / u64::from(TICKS_PER_BEAT) / bpm);
+        let readings = (1..=TICKS_PER_BEAT)
             .map(|i| meter.clock(start + period * i))
             .collect();
-        (readings, start + period * CLOCKS_PER_BEAT)
+        (readings, start + period * TICKS_PER_BEAT)
     }
 
     #[test]
@@ -413,7 +410,7 @@ mod tests {
     fn bpm_meter_reset_restarts_the_beat() {
         let mut meter = BpmMeter::default();
         let t0 = Instant::now();
-        let period = Duration::from_micros(60_000_000 / 24 / 120);
+        let period = Duration::from_micros(60_000_000 / u64::from(TICKS_PER_BEAT) / 120);
         for i in 0..10 {
             assert_eq!(meter.clock(t0 + period * i), None);
         }
@@ -433,8 +430,8 @@ mod tests {
         let t0 = Instant::now();
         assert_eq!(meter.clock(t0), None);
         // A 200 ms beat is 300 BPM, which does not fit in a u8.
-        let period = Duration::from_millis(200) / CLOCKS_PER_BEAT;
-        let last = (1..=CLOCKS_PER_BEAT)
+        let period = Duration::from_millis(200) / TICKS_PER_BEAT;
+        let last = (1..=TICKS_PER_BEAT)
             .map(|i| meter.clock(t0 + period * i))
             .last();
         assert_eq!(last, Some(None));
@@ -568,9 +565,9 @@ mod tests {
 
         // One beat of clock at 200 BPM. The BPM gets measured on a clock, where update sees
         // it, so the conductor is not told.
-        let period = Duration::from_micros(60_000_000 / 24 / 200);
+        let period = Duration::from_micros(60_000_000 / u64::from(TICKS_PER_BEAT) / 200);
         let mut last_clock = Instant::now();
-        for i in 0..=CLOCKS_PER_BEAT {
+        for i in 0..=TICKS_PER_BEAT {
             if i > 0 {
                 thread::sleep(period);
             }
