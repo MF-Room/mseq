@@ -1,4 +1,4 @@
-//! # mseq
+//! # MSeq
 //!
 //! `mseq` is a lightweight MIDI sequencer framework written in Rust.
 //! It provides a flexible core for building sequencers that can run in **standalone**, **master**, or

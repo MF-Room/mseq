@@ -1,4 +1,4 @@
-# mseq_core
+# MSeq Core
 
 [![doc](https://docs.rs/mseq_core/badge.svg)](https://docs.rs/mseq_core) [![crates.io](https://img.shields.io/crates/v/mseq_core.svg)](https://crates.io/crates/mseq_core)
 

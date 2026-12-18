@@ -1,4 +1,4 @@
-//! # mseq_tracks
+//! # MSeq Tracks
 //!
 //! Track builders and loaders for the [`mseq`](https://crates.io/crates/mseq) sequencer.
 //! This crate turns high level musical descriptions (acid patterns, arpeggios, dividers, drum

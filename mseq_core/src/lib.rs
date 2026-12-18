@@ -1,4 +1,4 @@
-//! # mseq_core
+//! # MSeq Core
 //!
 //! Core framework for building custom MIDI sequencers.
 //!

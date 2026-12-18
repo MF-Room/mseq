@@ -1,4 +1,4 @@
-# mseq_tracks
+# MSeq Tracks
 
 [![doc](https://docs.rs/mseq_tracks/badge.svg)](https://docs.rs/mseq_tracks) [![crates.io](https://img.shields.io/crates/v/mseq_tracks.svg)](https://crates.io/crates/mseq_tracks)
 
